@@ -8,10 +8,6 @@
 - `logOpeningTimes()` logs each contract's own Deriv `purchase_time`/`start_time`/`transaction_id` and the opening-time difference in ms. Deriv only stamps whole seconds, so the server difference is exact to 1000 ms; the confirmation-arrival gap is logged as the finest real measurement. Never report the two openings as identical.
 - Trade flow (`runPair`): `validateInputs` → `verifyBeforeTrade` → both `proposal` requests in parallel → both `buy` requests together (same socket, same tick) → `logOpeningTimes` → `watchContract` (`proposal_open_contract` subscribe) → `evaluatePairOutcome` / recovery panel.
 
-## Live market catalogue
-- After the authenticated account is verified, `loadActiveSymbols()` requests `active_symbols: 'brief'` from Deriv and `kcBuildMarketCatalogue()` rebuilds the market, submarket and symbol selectors from the returned `underlying_symbol`, `underlying_symbol_name`, `market`, `subgroup` and `submarket` fields. The bundled HTML selector is the fallback if discovery fails.
-- `contracts_for` remains the authority for per-symbol contract availability and duration limits. Never infer that every contract type is offered on every active market; keep `validateTradeTypes()` as the pre-quote/pre-buy gate.
-
 ## Trade-type compatibility layer
 This is the section after `updateExtraContractFields`.
 - `loadOfferings()` calls `contracts_for` on connect and on every symbol change. `setOfferings()` caches the result.
